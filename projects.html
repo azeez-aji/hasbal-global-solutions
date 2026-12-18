@@ -10,8 +10,11 @@
 <link rel="icon" href="/assets/logo.webp">
 <link rel="apple-touch-icon" href="/assets/logo.webp">
 <meta name="theme-color" content="#0C2340">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/assets/design-system.css">
 <script defer src="/assets/site.js"></script>
 
@@ -35,15 +38,28 @@
 .filter-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
 .filter-btn{padding:9px 16px;border-radius:100px;border:1.5px solid var(--border);background:#fff;font-size:.84rem;font-weight:600;color:var(--text-muted);cursor:pointer}
 .filter-btn.active{border-color:var(--blue);color:var(--blue);background:#E8F0F9}
+
 .proj-list{display:flex;flex-direction:column;gap:32px;margin-top:40px}
-.proj-row{display:grid;grid-template-columns:1.05fr .95fr;gap:0;overflow:hidden}
+.proj-row{display:grid;grid-template-columns:1.05fr .95fr;gap:0;align-items:center;overflow:hidden}
 .proj-row.flip{grid-template-columns:.95fr 1.05fr}
 .proj-row.flip .shotcol{order:2}
-@media (max-width:860px){.proj-row,.proj-row.flip{grid-template-columns:1fr}.proj-row.flip .shotcol{order:0}}
-.shotcol{background:var(--navy);padding:26px}
-.shotcol .bar{display:flex;gap:6px;margin-bottom:12px}
+
+/* Tight navy screenshot frame: shrinks to image height, centers vertically — never stretches to text column height */
+.shotcol{
+  background:var(--navy);
+  padding:16px;
+  margin:16px;
+  border-radius:12px;
+  align-self:center;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  box-shadow:0 8px 24px rgba(12,35,64,.18);
+}
+.shotcol .bar{display:flex;gap:6px;margin-bottom:10px}
 .shotcol .dot{width:9px;height:9px;border-radius:50%}
-.shotcol img{border-radius:5px}
+.shotcol img{width:100%;height:auto;display:block;border-radius:6px}
+
 .infocol{padding:36px 34px;display:flex;flex-direction:column;justify-content:center}
 .infocol .tags{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
 .infocol h2{font-size:1.35rem}
@@ -51,19 +67,35 @@
 .meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:18px;font-size:.82rem}
 .meta-grid b{display:block;color:var(--navy);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:3px;font-weight:700}
 .meta-grid span{color:var(--text-muted)}
+
+/* Multi-dashboard carousel */
+.carousel{width:100%}
+.carousel-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.carousel-tab{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#C8D2DE;font-size:.66rem;font-weight:600;padding:4px 9px;border-radius:100px;cursor:pointer;transition:background .18s,color .18s;font-family:inherit;line-height:1.35}
+.carousel-tab:hover{background:rgba(255,255,255,.15);color:#fff}
+.carousel-tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.carousel-stage{position:relative;width:100%;aspect-ratio:973 / 541;border-radius:6px;overflow:hidden;background:#08172c}
+.carousel-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:6px;opacity:0;transition:opacity .5s ease;pointer-events:none;display:block}
+.carousel-stage img.active{opacity:1;pointer-events:auto}
+.carousel-caption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:.7rem;line-height:1.4;color:#AEBBCA}
+.carousel-caption-text{flex:1 1 180px;min-width:0}
+.carousel-controls{display:flex;align-items:center;gap:6px;flex-shrink:0;margin-left:auto}
+.carousel-count{white-space:nowrap;opacity:.8;font-variant-numeric:tabular-nums}
+.carousel-toggle{background:transparent;border:1px solid rgba(255,255,255,.25);color:#C8D2DE;font-size:.64rem;padding:2px 8px;border-radius:100px;cursor:pointer;font-family:inherit;line-height:1.35}
+.carousel-toggle:hover{background:rgba(255,255,255,.12);color:#fff}
+
 .disclosure{margin-top:70px;padding:22px 26px;background:#EEF3F8;border:1px solid var(--border);border-radius:10px;font-size:.85rem;color:var(--text-muted)}
 .disclosure b{color:var(--navy)}
 
-/* Carousel for multi-dashboard projects */
-.carousel{position:relative}
-.carousel-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.carousel-tab{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#C8D2DE;font-size:.68rem;font-weight:600;padding:4px 9px;border-radius:100px;cursor:pointer;transition:.18s;font-family:inherit;line-height:1.3}
-.carousel-tab:hover{background:rgba(255,255,255,.15);color:#fff}
-.carousel-tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
-.carousel-stage{position:relative;border-radius:5px;overflow:hidden;background:#08172c}
-.carousel-stage img{width:100%;height:auto;display:block;border-radius:5px;opacity:0;position:absolute;inset:0;transition:opacity .55s ease;pointer-events:none}
-.carousel-stage img.active{opacity:1;position:relative;pointer-events:auto}
-.carousel-caption{margin-top:9px;font-size:.72rem;color:#AEBBCA;display:flex;justify-content:space-between;align-items:center;gap:8px}
+/* Stack to 1 column at ≤1024px (fixes 980px desktop-site phone viewport & cramped tablets) */
+@media (max-width:1024px){
+  .proj-row,.proj-row.flip{grid-template-columns:1fr}
+  .proj-row.flip .shotcol{order:0}
+  .shotcol{margin:14px 14px 0;padding:12px;border-radius:10px}
+  .infocol{padding:20px 18px 24px}
+  .infocol h2{font-size:1.22rem}
+  .meta-grid{grid-template-columns:1fr 1fr;gap:10px 14px}
+}
 @media (prefers-reduced-motion: reduce){
   .carousel-stage img{transition:none}
 }
@@ -113,8 +145,10 @@
 
     <!-- 1. BPSS -->
     <div class="card proj-row" id="bpss" data-cat="client">
-      <div class="shotcol"><div class="bar"><span class="dot" style="background:#e05757"></span><span class="dot" style="background:#e8a44c"></span><span class="dot" style="background:#4cbe85"></span></div>
-        <img width="875" height="495" src="/assets/project-bpss.webp" alt="BPSS executive dashboard: total projects by month, completion rate, region and status breakdown" fetchpriority="high" decoding="sync"></div>
+      <div class="shotcol">
+        <div class="bar" aria-hidden="true"><span class="dot" style="background:#e05757"></span><span class="dot" style="background:#e8a44c"></span><span class="dot" style="background:#4cbe85"></span></div>
+        <img width="875" height="495" src="/assets/project-bpss.webp" alt="BPSS executive dashboard: total projects by month, completion rate, region and status breakdown" fetchpriority="high" decoding="async">
+      </div>
       <div class="infocol">
         <div class="tags"><span class="pill pill-blue">Client Engagement</span><span class="pill pill-grey">Anonymized Data</span></div>
         <h2>BPSS Project Management Dashboard</h2>
@@ -130,8 +164,10 @@
 
     <!-- 2. Hospital Procurement -->
     <div class="card proj-row flip" id="hospital-procurement" data-cat="independent">
-      <div class="shotcol"><div class="bar"><span class="dot" style="background:#e05757"></span><span class="dot" style="background:#e8a44c"></span><span class="dot" style="background:#4cbe85"></span></div>
-        <img width="1000" height="520" src="/assets/project-procurement.webp" alt="Hospital Procurement Analysis dashboard: 92 hospitals, $20.87M spend, top equipment by cost, city spend" loading="lazy" decoding="async"></div>
+      <div class="shotcol">
+        <div class="bar" aria-hidden="true"><span class="dot" style="background:#e05757"></span><span class="dot" style="background:#e8a44c"></span><span class="dot" style="background:#4cbe85"></span></div>
+        <img width="850" height="510" src="/assets/project-procurement.webp" alt="Hospital Procurement Analysis dashboard: 92 hospitals, $20.87M spend, top equipment by cost, city spend" loading="lazy" decoding="async">
+      </div>
       <div class="infocol">
         <div class="tags"><span class="pill pill-green">Independent Project</span><span class="pill pill-grey">Simulated Data</span></div>
         <h2>Hospital Procurement &amp; Supply Chain Analytics</h2>
@@ -145,26 +181,29 @@
       </div>
     </div>
 
-    <!-- 3. Executive Command Centre: Healthcare Operations (4-image carousel) -->
+    <!-- 3. Executive Command Centre: Healthcare Operations -->
     <div class="card proj-row" id="healthcare-exec" data-cat="client">
       <div class="shotcol">
-        <div class="bar"><span class="dot" style="background:#e05757"></span><span class="dot" style="background:#e8a44c"></span><span class="dot" style="background:#4cbe85"></span></div>
-        <div class="carousel" id="healthcareCarousel" data-autoplay="true">
+        <div class="bar" aria-hidden="true"><span class="dot" style="background:#e05757"></span><span class="dot" style="background:#e8a44c"></span><span class="dot" style="background:#4cbe85"></span></div>
+        <div class="carousel" id="healthcareCarousel">
           <div class="carousel-tabs" role="tablist" aria-label="Healthcare Command Centre dashboards">
-            <button type="button" class="carousel-tab active" data-slide="0" role="tab" aria-selected="true">Executive Overview</button>
-            <button type="button" class="carousel-tab" data-slide="1" role="tab" aria-selected="false">Capacity &amp; Throughput</button>
-            <button type="button" class="carousel-tab" data-slide="2" role="tab" aria-selected="false">Workforce &amp; Cost</button>
-            <button type="button" class="carousel-tab" data-slide="3" role="tab" aria-selected="false">Demand Intelligence</button>
+            <button type="button" class="carousel-tab active" data-slide="0" role="tab" aria-selected="true" aria-controls="healthcareStage" tabindex="0">Executive Overview</button>
+            <button type="button" class="carousel-tab" data-slide="1" role="tab" aria-selected="false" aria-controls="healthcareStage" tabindex="-1">Capacity &amp; Throughput</button>
+            <button type="button" class="carousel-tab" data-slide="2" role="tab" aria-selected="false" aria-controls="healthcareStage" tabindex="-1">Workforce &amp; Cost</button>
+            <button type="button" class="carousel-tab" data-slide="3" role="tab" aria-selected="false" aria-controls="healthcareStage" tabindex="-1">Demand Intelligence</button>
           </div>
-          <div class="carousel-stage">
-            <img class="active" width="973" height="541" src="/assets/project-healthcare-1.webp" alt="Executive Overview: Bed Occupancy Rate 26.9%, Average LOS 4.0, Staffing Coverage 99%, Readmission Rate 25.2%" fetchpriority="high" decoding="sync">
+          <div class="carousel-stage" id="healthcareStage">
+            <img class="active" width="973" height="541" src="/assets/project-healthcare-1.webp" alt="Executive Overview: Bed Occupancy Rate 26.9%, Average LOS 4.0, Staffing Coverage 99%, Readmission Rate 25.2%" loading="lazy" decoding="async">
             <img width="973" height="541" src="/assets/project-healthcare-2.webp" alt="Capacity & Throughput Control: LOS trend, bed utilisation vs capacity, delayed discharge risk by facility" loading="lazy" decoding="async">
             <img width="973" height="541" src="/assets/project-healthcare-3.webp" alt="Workforce & Cost Control: staffing coverage stability, overtime pressure trend, staffing gap by facility" loading="lazy" decoding="async">
             <img width="973" height="541" src="/assets/project-healthcare-4.webp" alt="Demand Intelligence & Early Warning: emergency admission forecast, readmission risk, external pressure" loading="lazy" decoding="async">
           </div>
           <div class="carousel-caption">
-            <span id="healthcareCaption">Executive Overview — automated traffic-light KPIs &amp; recommended actions</span>
-            <span aria-hidden="true">1 / 4</span>
+            <span id="healthcareCaption" class="carousel-caption-text">Executive Overview — automated traffic-light KPIs &amp; recommended actions</span>
+            <span class="carousel-controls">
+              <button type="button" class="carousel-toggle" id="healthcareToggle" aria-label="Pause automatic slideshow">Pause</button>
+              <span class="carousel-count" id="healthcareCount" aria-hidden="true">1 / 4</span>
+            </span>
           </div>
         </div>
       </div>
@@ -183,8 +222,10 @@
 
     <!-- 4. HR Data Reconciliation & Auditing System -->
     <div class="card proj-row flip" id="hr-audit" data-cat="client">
-      <div class="shotcol"><div class="bar"><span class="dot" style="background:#e05757"></span><span class="dot" style="background:#e8a44c"></span><span class="dot" style="background:#4cbe85"></span></div>
-        <img width="1320" height="530" src="/assets/project-hr-audit.webp" alt="Power Query Editor showing 19 HR audit queries including EmployeeData_2024, ExitData_2025 and Q1 to Q15 audit checks" loading="lazy" decoding="async"></div>
+      <div class="shotcol">
+        <div class="bar" aria-hidden="true"><span class="dot" style="background:#e05757"></span><span class="dot" style="background:#e8a44c"></span><span class="dot" style="background:#4cbe85"></span></div>
+        <img width="1320" height="530" src="/assets/project-hr-audit.webp" alt="Power Query Editor showing 19 HR audit queries including EmployeeData_2024, ExitData_2025 and Q1 to Q15 audit checks" loading="lazy" decoding="async">
+      </div>
       <div class="infocol">
         <div class="tags"><span class="pill pill-blue">Client Engagement</span><span class="pill pill-grey">Anonymized Data</span></div>
         <h2>HR Data Reconciliation &amp; Auditing System</h2>
@@ -200,8 +241,10 @@
 
     <!-- 5. Prime Properties -->
     <div class="card proj-row" id="prime-properties" data-cat="independent">
-      <div class="shotcol"><div class="bar"><span class="dot" style="background:#e05757"></span><span class="dot" style="background:#e8a44c"></span><span class="dot" style="background:#4cbe85"></span></div>
-        <img width="1178" height="569" src="/assets/project-realestate.webp" alt="Prime Properties real estate dashboard: property count, listing value by location, status breakdown" loading="lazy" decoding="async"></div>
+      <div class="shotcol">
+        <div class="bar" aria-hidden="true"><span class="dot" style="background:#e05757"></span><span class="dot" style="background:#e8a44c"></span><span class="dot" style="background:#4cbe85"></span></div>
+        <img width="1178" height="569" src="/assets/project-realestate.webp" alt="Prime Properties real estate dashboard: property count, listing value by location, status breakdown" loading="lazy" decoding="async">
+      </div>
       <div class="infocol">
         <div class="tags"><span class="pill pill-green">Independent Project</span><span class="pill pill-grey">Simulated Data</span></div>
         <h2>Prime Properties: Real Estate Analytics</h2>
@@ -217,8 +260,10 @@
 
     <!-- 6. GlobalMart -->
     <div class="card proj-row flip" id="globalmart" data-cat="product">
-      <div class="shotcol"><div class="bar"><span class="dot" style="background:#e05757"></span><span class="dot" style="background:#e8a44c"></span><span class="dot" style="background:#4cbe85"></span></div>
-        <img width="1132" height="637" src="/assets/project-globalmart.webp" alt="GlobalMart sales intelligence dashboard: total sales, profit margin, YoY growth, top products" loading="lazy" decoding="async"></div>
+      <div class="shotcol">
+        <div class="bar" aria-hidden="true"><span class="dot" style="background:#e05757"></span><span class="dot" style="background:#e8a44c"></span><span class="dot" style="background:#4cbe85"></span></div>
+        <img width="1132" height="637" src="/assets/project-globalmart.webp" alt="GlobalMart sales intelligence dashboard: total sales, profit margin, YoY growth, top products" loading="lazy" decoding="async">
+      </div>
       <div class="infocol">
         <div class="tags"><span class="pill pill-gold">Product Demonstration</span><span class="pill pill-grey">Selar Product</span></div>
         <h2>GlobalMart Sales Intelligence</h2>
@@ -234,8 +279,10 @@
 
     <!-- 7. Corporate Training Activity Dashboard -->
     <div class="card proj-row" id="training-activity" data-cat="client">
-      <div class="shotcol"><div class="bar"><span class="dot" style="background:#e05757"></span><span class="dot" style="background:#e8a44c"></span><span class="dot" style="background:#4cbe85"></span></div>
-        <img width="880" height="523" src="/assets/project-training-dashboard-1.webp" alt="Corporate training activity dashboard: total attendees, sessions, evaluation rating, cancellation rate" loading="lazy" decoding="async"></div>
+      <div class="shotcol">
+        <div class="bar" aria-hidden="true"><span class="dot" style="background:#e05757"></span><span class="dot" style="background:#e8a44c"></span><span class="dot" style="background:#4cbe85"></span></div>
+        <img width="880" height="523" src="/assets/project-training-dashboard-1.webp" alt="Corporate training activity dashboard: total attendees, sessions, evaluation rating, cancellation rate" loading="lazy" decoding="async">
+      </div>
       <div class="infocol">
         <div class="tags"><span class="pill pill-blue">Client Engagement</span><span class="pill pill-grey">Anonymized Data</span></div>
         <h2>Corporate Training Activity Dashboard</h2>
@@ -292,38 +339,58 @@ document.querySelectorAll('.filter-btn').forEach(function(b){
   });
 });
 
-/* Healthcare 4-dashboard carousel */
+/* Healthcare 4-dashboard carousel: fixed aspect ratio (zero CLS), pause/play for WCAG 2.2.2, keyboard tabs */
 (function(){
   var carousel = document.getElementById('healthcareCarousel');
   if (!carousel) return;
-  var tabs = Array.from(carousel.querySelectorAll('.carousel-tab'));
-  var imgs = Array.from(carousel.querySelectorAll('.carousel-stage img'));
+
+  var tabs = Array.prototype.slice.call(carousel.querySelectorAll('.carousel-tab'));
+  var imgs = Array.prototype.slice.call(carousel.querySelectorAll('.carousel-stage img'));
   var caption = document.getElementById('healthcareCaption');
+  var count = document.getElementById('healthcareCount');
+  var toggle = document.getElementById('healthcareToggle');
+  var tablist = carousel.querySelector('.carousel-tabs');
+
   var captions = [
     'Executive Overview — automated traffic-light KPIs & recommended actions',
     'Capacity & Throughput Control — LOS, bed utilisation & delayed discharge risk',
     'Workforce & Cost Control — coverage stability, overtime pressure & staffing gap',
     'Demand Intelligence & Early Warning — admission forecast & readmission risk'
   ];
-  var idx = 0, timer = null;
+
+  var idx = 0;
+  var timer = null;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var userPaused = !!reduceMotion;
+  var hoverPaused = false;
 
   function show(n){
     idx = (n + imgs.length) % imgs.length;
     imgs.forEach(function(im,i){ im.classList.toggle('active', i===idx); });
     tabs.forEach(function(t,i){
-      t.classList.toggle('active', i===idx);
-      t.setAttribute('aria-selected', i===idx ? 'true' : 'false');
+      var active = (i === idx);
+      t.classList.toggle('active', active);
+      t.setAttribute('aria-selected', active ? 'true' : 'false');
+      t.setAttribute('tabindex', active ? '0' : '-1');
     });
     if (caption) caption.textContent = captions[idx];
+    if (count) count.textContent = (idx + 1) + ' / ' + imgs.length;
   }
-  function start(){
-    if (reduceMotion || carousel.dataset.autoplay === 'false') return;
-    stop();
-    timer = setInterval(function(){ show(idx + 1); }, 4500);
+
+  function updateToggle(){
+    if (!toggle) return;
+    toggle.textContent = userPaused ? 'Play' : 'Pause';
+    toggle.setAttribute('aria-label', userPaused ? 'Start automatic slideshow' : 'Pause automatic slideshow');
   }
+
   function stop(){
     if (timer) { clearInterval(timer); timer = null; }
+  }
+
+  function start(){
+    stop();
+    if (userPaused || hoverPaused || document.hidden) return;
+    timer = setInterval(function(){ show(idx + 1); }, 4500);
   }
 
   tabs.forEach(function(t){
@@ -332,10 +399,37 @@ document.querySelectorAll('.filter-btn').forEach(function(b){
       start();
     });
   });
-  carousel.addEventListener('mouseenter', stop);
-  carousel.addEventListener('mouseleave', start);
-  carousel.addEventListener('focusin', stop);
-  carousel.addEventListener('focusout', start);
+
+  if (tablist) {
+    tablist.addEventListener('keydown', function(e){
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      var next = (idx + (e.key === 'ArrowRight' ? 1 : -1) + imgs.length) % imgs.length;
+      show(next);
+      if (tabs[next]) tabs[next].focus();
+      start();
+    });
+  }
+
+  if (toggle) {
+    toggle.addEventListener('click', function(){
+      userPaused = !userPaused;
+      updateToggle();
+      if (userPaused) stop(); else start();
+    });
+  }
+
+  carousel.addEventListener('mouseenter', function(){ hoverPaused = true; stop(); });
+  carousel.addEventListener('mouseleave', function(){ hoverPaused = false; start(); });
+  carousel.addEventListener('focusin', function(){ hoverPaused = true; stop(); });
+  carousel.addEventListener('focusout', function(){ hoverPaused = false; start(); });
+
+  document.addEventListener('visibilitychange', function(){
+    if (document.hidden) stop(); else start();
+  });
+
+  show(0);
+  updateToggle();
   start();
 })();
 
