@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Power BI Case Studies &amp; Dashboard Projects | Hasbal</title>
-<meta name="description" content="Dashboard case studies from Hasbal: project management, real estate, retail and training analytics, each labeled as client work, independent project or product demo.">
+<title>Power BI &amp; Excel Case Studies | Hasbal Global Solutions</title>
+<meta name="description" content="Power BI &amp; Excel case studies from Hasbal: project management, hospital procurement, healthcare operations, HR payroll auditing, real estate, retail and training analytics — labeled as client work, independent project or product demo.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://hasbal.com.ng/projects.html">
 <link rel="icon" href="/assets/logo.webp">
@@ -15,8 +15,8 @@
 <link rel="stylesheet" href="/assets/design-system.css">
 <script defer src="/assets/site.js"></script>
 
-<meta property="og:title" content="Power BI Case Studies &amp; Dashboard Projects | Hasbal">
-<meta property="og:description" content="Dashboard case studies, clearly labeled by type: client engagements, independent projects and product demonstrations.">
+<meta property="og:title" content="Power BI &amp; Excel Case Studies | Hasbal Global Solutions">
+<meta property="og:description" content="Dashboard and auditing case studies, clearly labeled by type: client engagements, independent projects and product demonstrations.">
 <meta property="og:url" content="https://hasbal.com.ng/projects.html">
 <meta property="og:image" content="https://hasbal.com.ng/Main_Logo-icon-512.png">
 <meta property="og:image:type" content="image/png">
@@ -26,8 +26,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hasbal Global Solutions">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Power BI Case Studies &amp; Dashboard Projects | Hasbal">
-<meta name="twitter:description" content="Dashboard case studies, clearly labeled by type: client engagements, independent projects and product demonstrations.">
+<meta name="twitter:title" content="Power BI &amp; Excel Case Studies | Hasbal Global Solutions">
+<meta name="twitter:description" content="Dashboard and auditing case studies, clearly labeled by type: client engagements, independent projects and product demonstrations.">
 <meta name="twitter:image" content="https://hasbal.com.ng/Main_Logo-icon-512.png">
 
 <style>
@@ -53,11 +53,25 @@
 .meta-grid span{color:var(--text-muted)}
 .disclosure{margin-top:70px;padding:22px 26px;background:#EEF3F8;border:1px solid var(--border);border-radius:10px;font-size:.85rem;color:var(--text-muted)}
 .disclosure b{color:var(--navy)}
+
+/* Carousel for multi-dashboard projects */
+.carousel{position:relative}
+.carousel-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.carousel-tab{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#C8D2DE;font-size:.68rem;font-weight:600;padding:4px 9px;border-radius:100px;cursor:pointer;transition:.18s;font-family:inherit;line-height:1.3}
+.carousel-tab:hover{background:rgba(255,255,255,.15);color:#fff}
+.carousel-tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.carousel-stage{position:relative;border-radius:5px;overflow:hidden;background:#08172c}
+.carousel-stage img{width:100%;height:auto;display:block;border-radius:5px;opacity:0;position:absolute;inset:0;transition:opacity .55s ease;pointer-events:none}
+.carousel-stage img.active{opacity:1;position:relative;pointer-events:auto}
+.carousel-caption{margin-top:9px;font-size:.72rem;color:#AEBBCA;display:flex;justify-content:space-between;align-items:center;gap:8px}
+@media (prefers-reduced-motion: reduce){
+  .carousel-stage img{transition:none}
+}
 </style>
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1H2Y1GYXE7"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-1H2Y1GYXE7');</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Projects & Case Studies | Hasbal Global Solutions","url":"https://hasbal.com.ng/projects.html","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"BPSS Project Management Dashboard","url":"https://hasbal.com.ng/projects.html#bpss"},{"@type":"ListItem","position":2,"name":"Prime Properties: Real Estate Analytics","url":"https://hasbal.com.ng/projects.html#prime-properties"},{"@type":"ListItem","position":3,"name":"GlobalMart Sales Intelligence","url":"https://hasbal.com.ng/projects.html#globalmart"},{"@type":"ListItem","position":4,"name":"Corporate Training Activity Dashboard","url":"https://hasbal.com.ng/projects.html#training-activity"}]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Projects & Case Studies | Hasbal Global Solutions","url":"https://hasbal.com.ng/projects.html","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"BPSS Project Management Dashboard","url":"https://hasbal.com.ng/projects.html#bpss"},{"@type":"ListItem","position":2,"name":"Hospital Procurement & Supply Chain Analytics","url":"https://hasbal.com.ng/projects.html#hospital-procurement"},{"@type":"ListItem","position":3,"name":"Executive Command Centre: Healthcare Operations","url":"https://hasbal.com.ng/projects.html#healthcare-exec"},{"@type":"ListItem","position":4,"name":"HR Data Reconciliation & Auditing System","url":"https://hasbal.com.ng/projects.html#hr-audit"},{"@type":"ListItem","position":5,"name":"Prime Properties: Real Estate Analytics","url":"https://hasbal.com.ng/projects.html#prime-properties"},{"@type":"ListItem","position":6,"name":"GlobalMart Sales Intelligence","url":"https://hasbal.com.ng/projects.html#globalmart"},{"@type":"ListItem","position":7,"name":"Corporate Training Activity Dashboard","url":"https://hasbal.com.ng/projects.html#training-activity"}]}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -97,6 +111,7 @@
 <section class="bg-surface" style="padding-top:10px"><div class="wrap">
   <div class="proj-list" id="projList">
 
+    <!-- 1. BPSS -->
     <div class="card proj-row" id="bpss" data-cat="client">
       <div class="shotcol"><div class="bar"><span class="dot" style="background:#e05757"></span><span class="dot" style="background:#e8a44c"></span><span class="dot" style="background:#4cbe85"></span></div>
         <img width="875" height="495" src="/assets/project-bpss.webp" alt="BPSS executive dashboard: total projects by month, completion rate, region and status breakdown" fetchpriority="high" decoding="sync"></div>
@@ -113,7 +128,78 @@
       </div>
     </div>
 
-    <div class="card proj-row flip" id="prime-properties" data-cat="independent">
+    <!-- 2. Hospital Procurement -->
+    <div class="card proj-row flip" id="hospital-procurement" data-cat="independent">
+      <div class="shotcol"><div class="bar"><span class="dot" style="background:#e05757"></span><span class="dot" style="background:#e8a44c"></span><span class="dot" style="background:#4cbe85"></span></div>
+        <img width="1000" height="520" src="/assets/project-procurement.webp" alt="Hospital Procurement Analysis dashboard: 92 hospitals, $20.87M spend, top equipment by cost, city spend" loading="lazy" decoding="async"></div>
+      <div class="infocol">
+        <div class="tags"><span class="pill pill-green">Independent Project</span><span class="pill pill-grey">Simulated Data</span></div>
+        <h2>Hospital Procurement &amp; Supply Chain Analytics</h2>
+        <p>An independent 4-page Power BI platform modeling a healthcare network's procurement operation across 92 hospitals, 611 equipment units and 259 equipment types ($20.87M simulated spend). Built an ETL pipeline in Power Query with a star schema to surface top cost drivers (MRI $5.2M, CT Scanners $4.7M, Operating Tables $2.1M), equipment lifecycle condition, supplier delivery variance (25.31-day baseline), and city-level spend hotspots.</p>
+        <div class="meta-grid">
+          <div><b>Industry</b><span>Healthcare procurement &amp; supply chain</span></div>
+          <div><b>Tools</b><span>Power BI, Power Query, DAX</span></div>
+          <div><b>Data</b><span>Simulated dataset (92 hospitals, 611 units)</span></div>
+          <div><b>Scope</b><span>4 pages · $20.87M modeled spend</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Executive Command Centre: Healthcare Operations (4-image carousel) -->
+    <div class="card proj-row" id="healthcare-exec" data-cat="client">
+      <div class="shotcol">
+        <div class="bar"><span class="dot" style="background:#e05757"></span><span class="dot" style="background:#e8a44c"></span><span class="dot" style="background:#4cbe85"></span></div>
+        <div class="carousel" id="healthcareCarousel" data-autoplay="true">
+          <div class="carousel-tabs" role="tablist" aria-label="Healthcare Command Centre dashboards">
+            <button type="button" class="carousel-tab active" data-slide="0" role="tab" aria-selected="true">Executive Overview</button>
+            <button type="button" class="carousel-tab" data-slide="1" role="tab" aria-selected="false">Capacity &amp; Throughput</button>
+            <button type="button" class="carousel-tab" data-slide="2" role="tab" aria-selected="false">Workforce &amp; Cost</button>
+            <button type="button" class="carousel-tab" data-slide="3" role="tab" aria-selected="false">Demand Intelligence</button>
+          </div>
+          <div class="carousel-stage">
+            <img class="active" width="973" height="541" src="/assets/project-healthcare-1.webp" alt="Executive Overview: Bed Occupancy Rate 26.9%, Average LOS 4.0, Staffing Coverage 99%, Readmission Rate 25.2%" fetchpriority="high" decoding="sync">
+            <img width="973" height="541" src="/assets/project-healthcare-2.webp" alt="Capacity & Throughput Control: LOS trend, bed utilisation vs capacity, delayed discharge risk by facility" loading="lazy" decoding="async">
+            <img width="973" height="541" src="/assets/project-healthcare-3.webp" alt="Workforce & Cost Control: staffing coverage stability, overtime pressure trend, staffing gap by facility" loading="lazy" decoding="async">
+            <img width="973" height="541" src="/assets/project-healthcare-4.webp" alt="Demand Intelligence & Early Warning: emergency admission forecast, readmission risk, external pressure" loading="lazy" decoding="async">
+          </div>
+          <div class="carousel-caption">
+            <span id="healthcareCaption">Executive Overview — automated traffic-light KPIs &amp; recommended actions</span>
+            <span aria-hidden="true">1 / 4</span>
+          </div>
+        </div>
+      </div>
+      <div class="infocol">
+        <div class="tags"><span class="pill pill-blue">Client Engagement</span><span class="pill pill-grey">Anonymized Data</span></div>
+        <h2>Executive Command Centre: Healthcare Operations</h2>
+        <p>A regional healthcare network lacked a unified operational view across capacity, workforce and patient outcomes. Built a 4-dashboard Power BI executive intelligence platform unifying 6 data sources into a star schema with 30+ DAX measures and automated Green/Amber/Red thresholds. Surfaced a 25.2% 30-day readmission rate previously unmonitored at executive level, quantified a 2K staffing gap and 5K overtime hours by facility, and tracked 7.56% demand growth with early-warning signals — shifting reporting from retrospective to anticipatory governance.</p>
+        <div class="meta-grid">
+          <div><b>Industry</b><span>Regional healthcare operations</span></div>
+          <div><b>Tools</b><span>Power BI, DAX (30+ measures), Power Query</span></div>
+          <div><b>Data</b><span>Anonymized &amp; simulated records</span></div>
+          <div><b>Scope</b><span>4 dashboards · 6 sources · star schema</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. HR Data Reconciliation & Auditing System -->
+    <div class="card proj-row flip" id="hr-audit" data-cat="client">
+      <div class="shotcol"><div class="bar"><span class="dot" style="background:#e05757"></span><span class="dot" style="background:#e8a44c"></span><span class="dot" style="background:#4cbe85"></span></div>
+        <img width="1320" height="530" src="/assets/project-hr-audit.webp" alt="Power Query Editor showing 19 HR audit queries including EmployeeData_2024, ExitData_2025 and Q1 to Q15 audit checks" loading="lazy" decoding="async"></div>
+      <div class="infocol">
+        <div class="tags"><span class="pill pill-blue">Client Engagement</span><span class="pill pill-grey">Anonymized Data</span></div>
+        <h2>HR Data Reconciliation &amp; Auditing System</h2>
+        <p>Manual annual reconciliation across 2024 and 2025 HR/payroll datasets could not detect ghost employees, timeline impossibilities or underage employment. Built a one-click Excel and Power Query (M Language) auditing system with 15 automated checks across 3 source datasets, producing a 19-sheet output workbook. Reduced manual processing time by 60%, flagged records missing from 2025 active or exit data (ghost employees), DOB-after-employment corruption, salary anomalies and under-18 compliance violations, and delivered full client training so the team can refresh and extend queries independently.</p>
+        <div class="meta-grid">
+          <div><b>Industry</b><span>HR &amp; payroll operations</span></div>
+          <div><b>Tools</b><span>Excel, Power Query, M Language</span></div>
+          <div><b>Data</b><span>Anonymized &amp; simulated HR records</span></div>
+          <div><b>Outcome</b><span>15 checks · 60% time saved</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Prime Properties -->
+    <div class="card proj-row" id="prime-properties" data-cat="independent">
       <div class="shotcol"><div class="bar"><span class="dot" style="background:#e05757"></span><span class="dot" style="background:#e8a44c"></span><span class="dot" style="background:#4cbe85"></span></div>
         <img width="1178" height="569" src="/assets/project-realestate.webp" alt="Prime Properties real estate dashboard: property count, listing value by location, status breakdown" loading="lazy" decoding="async"></div>
       <div class="infocol">
@@ -129,7 +215,8 @@
       </div>
     </div>
 
-    <div class="card proj-row" id="globalmart" data-cat="product">
+    <!-- 6. GlobalMart -->
+    <div class="card proj-row flip" id="globalmart" data-cat="product">
       <div class="shotcol"><div class="bar"><span class="dot" style="background:#e05757"></span><span class="dot" style="background:#e8a44c"></span><span class="dot" style="background:#4cbe85"></span></div>
         <img width="1132" height="637" src="/assets/project-globalmart.webp" alt="GlobalMart sales intelligence dashboard: total sales, profit margin, YoY growth, top products" loading="lazy" decoding="async"></div>
       <div class="infocol">
@@ -145,7 +232,8 @@
       </div>
     </div>
 
-    <div class="card proj-row flip" id="training-activity" data-cat="client">
+    <!-- 7. Corporate Training Activity Dashboard -->
+    <div class="card proj-row" id="training-activity" data-cat="client">
       <div class="shotcol"><div class="bar"><span class="dot" style="background:#e05757"></span><span class="dot" style="background:#e8a44c"></span><span class="dot" style="background:#4cbe85"></span></div>
         <img width="880" height="523" src="/assets/project-training-dashboard-1.webp" alt="Corporate training activity dashboard: total attendees, sessions, evaluation rating, cancellation rate" loading="lazy" decoding="async"></div>
       <div class="infocol">
@@ -188,6 +276,7 @@
 </div></footer>
 
 <script>
+/* Filter projects */
 document.querySelectorAll('.filter-btn').forEach(function(b){
   b.addEventListener('click', function(){
     document.querySelectorAll('.filter-btn').forEach(function(x){
@@ -202,7 +291,55 @@ document.querySelectorAll('.filter-btn').forEach(function(b){
     });
   });
 });
+
+/* Healthcare 4-dashboard carousel */
+(function(){
+  var carousel = document.getElementById('healthcareCarousel');
+  if (!carousel) return;
+  var tabs = Array.from(carousel.querySelectorAll('.carousel-tab'));
+  var imgs = Array.from(carousel.querySelectorAll('.carousel-stage img'));
+  var caption = document.getElementById('healthcareCaption');
+  var captions = [
+    'Executive Overview — automated traffic-light KPIs & recommended actions',
+    'Capacity & Throughput Control — LOS, bed utilisation & delayed discharge risk',
+    'Workforce & Cost Control — coverage stability, overtime pressure & staffing gap',
+    'Demand Intelligence & Early Warning — admission forecast & readmission risk'
+  ];
+  var idx = 0, timer = null;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function show(n){
+    idx = (n + imgs.length) % imgs.length;
+    imgs.forEach(function(im,i){ im.classList.toggle('active', i===idx); });
+    tabs.forEach(function(t,i){
+      t.classList.toggle('active', i===idx);
+      t.setAttribute('aria-selected', i===idx ? 'true' : 'false');
+    });
+    if (caption) caption.textContent = captions[idx];
+  }
+  function start(){
+    if (reduceMotion || carousel.dataset.autoplay === 'false') return;
+    stop();
+    timer = setInterval(function(){ show(idx + 1); }, 4500);
+  }
+  function stop(){
+    if (timer) { clearInterval(timer); timer = null; }
+  }
+
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      show(parseInt(t.dataset.slide, 10));
+      start();
+    });
+  });
+  carousel.addEventListener('mouseenter', stop);
+  carousel.addEventListener('mouseleave', start);
+  carousel.addEventListener('focusin', stop);
+  carousel.addEventListener('focusout', start);
+  start();
+})();
+
+function toggleMenu(){document.getElementById("mobileMenu").classList.toggle("open")}
 </script>
-<script>function toggleMenu(){document.getElementById("mobileMenu").classList.toggle("open")}</script>
 </body>
 </html>
